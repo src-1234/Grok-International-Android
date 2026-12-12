@@ -1,0 +1,43 @@
+name: publish-release
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 发布 APK 到 Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          if gh release view v1.0 --repo "$REPO" >/dev/null 2>&1; then
+            echo "release v1.0 已存在，跳过"
+            exit 0
+          fi
+          curl -fsSL -o Grok-1.0.apk "https://aka.doubaocdn.com/s/7aqaTV0ZiU"
+          ls -l Grok-1.0.apk
+          sha256sum Grok-1.0.apk
+          unzip -l Grok-1.0.apk | head -5
+          cat > notes.md <<'EOF'
+          ## Grok 1.0 · 安卓版
+
+          下载 `Grok-1.0.apk` 安装到安卓手机即可，**不需要配置 API Key**。
+
+          - 仅支持 Android 7.0 (API 21) 及以上
+          - 内置 Grok 模型（Pollinations AI 通道），回复逐字流式输出
+          - 点输入框里的「Auto」可切换 Grok 4.20 / 4.7 / 4.6 / 4.3
+          - 语音输入、多轮上下文、深色按钮一键发送
+
+          安装提示：首次安装需在系统设置里允许「安装未知来源应用」。
+          EOF
+          gh release create v1.0 Grok-1.0.apk --repo "$REPO" \
+            --title "Grok 1.0 · 安卓版" \
+            --notes-file notes.md \
+            --latest
