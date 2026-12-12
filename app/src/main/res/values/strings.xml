@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grok</string>
+    <string name="hint">What do you want to know?</string>
+    <string name="auto">Auto</string>
+</resources>

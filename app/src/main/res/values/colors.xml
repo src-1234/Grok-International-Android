@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FFF8F8F8</color>
+    <color name="card">#FFFDFDFD</color>
+    <color name="card_stroke">#FFEDEDED</color>
+    <color name="ink">#FF0A0A0A</color>
+    <color name="hint">#FF8D8D8D</color>
+    <color name="user_bubble">#FFF1F1F1</color>
+    <color name="icon_bg">#FF000000</color>
+</resources>
